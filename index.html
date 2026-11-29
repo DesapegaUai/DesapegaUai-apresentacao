@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DesapegaUai · Apresentação</title>
+<meta name="description" content="DesapegaUai: marketplace de usados de Viçosa e região, na Zona da Mata mineira. Você vê primeiro o que está perto, conversa em tempo real e combina a entrega direto com a pessoa.">
+<meta name="theme-color" content="#3e8b22">
+<link rel="icon" type="image/svg+xml" href="img/marca/carinha-desapegauai.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Cores e fonte da marca DesapegaUai (as mesmas variáveis do site: frontend/src/styles/global.css) */
+:root {
+  --verde: #3e8b22;           /* --cor-principal */
+  --verde-2: #4ca02b;         /* --cor-principal-clara */
+  --lima: #82c03a;            /* --cor-marca-clara */
+  --lima-2: #b4ec6c;
+  --titulo: #0f3d20;          /* --cor-titulo */
+  --marca-escura: #2b4e1e;    /* --cor-marca-escura */
+  --texto: #1f2a24;           /* --cor-texto-corpo */
+  --texto-2: #5f6761;
+  --texto-3: #8c918b;
+  --suave: #eff6eb;           /* --cor-suave */
+  --suave-2: #f6faf3;
+  --cinza: #f4f6f1;
+  --linha: #e6e9e3;
+  --escuro: #0e3319;          /* faixa escura da marca */
+  --escuro-2: #071a0d;
+  --degrade: linear-gradient(135deg, #3f8a22 0%, #4ca02b 50%, #6cb338 100%); /* "Anunciar" do site */
+  --degrade-forte: linear-gradient(135deg, #2c6612 0%, #3e8b22 45%, #5fad33 100%);
+  --sombra: 0 1px 2px rgba(15, 61, 32, .05), 0 10px 30px rgba(15, 61, 32, .07);
+  --sombra-verde: 0 12px 32px rgba(62, 139, 34, .32);
+  --raio: 20px;
+  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --largura: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--texto); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+main, .rodape { overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { margin: 0; color: var(--titulo); font-weight: 800; letter-spacing: -.028em; line-height: 1.08; text-wrap: balance; }
+p { margin: 0; }
+.wrap { max-width: var(--largura); margin: 0 auto; padding: 0 24px; }
+.mono { font-family: var(--mono); }
+:focus-visible { outline: 3px solid var(--lima); outline-offset: 3px; border-radius: 6px; }
+
+/* ícones de traço do próprio site (IconeMarketplace.jsx), no sprite #icones */
+.i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* palavra de destaque: itálico verde com marca-texto lima */
+.dq { font-style: italic; color: var(--verde); background: linear-gradient(transparent 60%, rgba(130, 192, 58, .3) 60%, rgba(130, 192, 58, .3) 90%, transparent 90%); padding: 0 .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.dq-claro { font-style: italic; color: #fff; background: linear-gradient(transparent 60%, rgba(255, 255, 255, .24) 60%, rgba(255, 255, 255, .24) 90%, transparent 90%); padding: 0 .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* botões */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 700 15px/1 var(--sans); border-radius: 999px; padding: 15px 26px; border: 0; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; white-space: nowrap; }
+.btn .seta { transition: transform .2s; }
+.btn:hover .seta { transform: translateX(3px); }
+.btn-verde { color: #fff; background: var(--degrade); box-shadow: var(--sombra-verde); }
+.btn-verde:hover { transform: translateY(-1px); box-shadow: 0 16px 38px rgba(62, 139, 34, .4); }
+.btn-branco { color: var(--verde); background: #fff; box-shadow: 0 10px 30px rgba(7, 26, 13, .18); }
+.btn-branco:hover { transform: translateY(-1px); }
+.btn-linha { color: var(--titulo); background: #fff; border: 1px solid var(--linha); }
+.btn-linha:hover { border-color: var(--lima); }
+.btn-pequeno { padding: 11px 18px; font-size: 14px; }
+
+/* cabeçalho */
+.topo { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .78); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+.topo.rolou { border-bottom-color: var(--linha); box-shadow: 0 6px 20px rgba(15, 61, 32, .05); }
+.topo-in { height: 70px; display: flex; align-items: center; gap: 28px; }
+.topo .logo img { height: 30px; width: auto; }
+.nav { display: flex; gap: 26px; margin: 0 auto; }
+.nav a { font: 500 15px var(--sans); color: var(--texto-2); transition: color .15s; }
+.nav a:hover, .nav a.ativo { color: var(--verde); }
+.menu-btn { display: none; margin-left: auto; background: none; border: 1px solid var(--linha); border-radius: 999px; padding: 9px 14px; font: 600 14px var(--sans); color: var(--titulo); cursor: pointer; }
+.menu-cel { display: none; }
+
+/* início */
+.hero { position: relative; overflow: hidden; padding: 64px 0 90px; }
+.hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(62, 139, 34, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(62, 139, 34, .055) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 30%, transparent 75%); pointer-events: none; }
+.hero::after { content: ""; position: absolute; right: -200px; top: -120px; width: 900px; height: 760px; background: radial-gradient(closest-side, rgba(130, 192, 58, .22), transparent); pointer-events: none; }
+.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: 40px; align-items: center; }
+.selo { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 7px 10px; border-radius: 999px; background: var(--suave); color: var(--marca-escura); font: 600 13px var(--sans); margin-bottom: 22px; }
+.ponto-vivo { width: 8px; height: 8px; border-radius: 50%; background: var(--verde-2); box-shadow: 0 0 0 0 rgba(76, 160, 43, .5); animation: pulso 2s infinite; }
+@keyframes pulso { 70% { box-shadow: 0 0 0 9px rgba(76, 160, 43, 0); } 100% { box-shadow: 0 0 0 0 rgba(76, 160, 43, 0); } }
+.hero h1 { font-size: clamp(40px, 5.2vw, 60px); line-height: 1.02; }
+.hero h1 .linha2 { display: block; font-style: italic; color: transparent; background: linear-gradient(100deg, #2f7517, #4ca02b 55%, #82c03a); -webkit-background-clip: text; background-clip: text; padding-right: .1em; }
+.hero h1 .linha2::after { content: "."; color: var(--lima); -webkit-text-fill-color: var(--lima); }
+.hero-sub { margin-top: 22px; font-size: 18px; color: var(--texto-2); max-width: 520px; }
+.hero-acoes { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+.checks { margin-top: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 10px 28px; color: var(--texto-2); font-size: 15px; }
+.checks span { display: flex; gap: 9px; align-items: flex-start; }
+.ck { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--verde); }
+
+/* telas do site em computador e celular */
+.vitrine { position: relative; height: 540px; }
+.navegador { position: absolute; right: -110px; top: 14px; width: calc(100% + 60px); background: #101410; border-radius: 18px; padding: 8px; box-shadow: 0 40px 80px rgba(15, 61, 32, .2), 0 0 0 1px rgba(0, 0, 0, .06); }
+.nav-barra { display: flex; align-items: center; gap: 12px; padding: 4px 8px 10px; }
+.nav-barra i { width: 10px; height: 10px; border-radius: 50%; background: #3a3f3a; display: inline-block; margin-right: 5px; }
+.nav-barra .url { flex: 1; max-width: 300px; margin: 0 auto; background: #1f241f; color: #c9d1c9; border-radius: 8px; font: 500 12px var(--mono); padding: 5px 10px; text-align: center; }
+.navegador img { border-radius: 10px; width: 100%; aspect-ratio: 2732 / 1536; object-fit: cover; background: var(--cinza); }
+.celular { position: absolute; left: -10px; bottom: 0; width: 200px; background: #101410; border-radius: 36px; padding: 9px; box-shadow: 0 30px 60px rgba(15, 61, 32, .28); }
+.celular::before { content: ""; position: absolute; top: 16px; left: 50%; translate: -50% 0; width: 64px; height: 18px; background: #101410; border-radius: 12px; z-index: 2; }
+.celular img { border-radius: 28px; width: 100%; aspect-ratio: 780 / 1688; object-fit: cover; background: var(--cinza); }
+.chip { position: absolute; z-index: 3; background: #fff; border-radius: 14px; box-shadow: var(--sombra), 0 0 0 1px var(--linha); padding: 12px 16px; animation: flutua 6s ease-in-out infinite; }
+.chip b { display: block; font: 800 22px/1.1 var(--sans); color: var(--titulo); }
+.chip small { font-size: 12.5px; color: var(--texto-2); }
+.chip-1 { left: 34px; top: 0; display: flex; gap: 12px; align-items: center; }
+.chip-2 { right: 16px; bottom: 18px; animation-delay: -3s; }
+.chip-2 .rot { font: 500 10.5px var(--mono); letter-spacing: .12em; color: var(--texto-3); text-transform: uppercase; }
+.chip-2 b { font-family: var(--mono); color: var(--verde); font-size: 24px; }
+@keyframes flutua { 50% { transform: translateY(-8px); } }
+
+/* seções */
+.secao { padding: 96px 0; position: relative; }
+.sec-cab { max-width: 660px; margin-bottom: 44px; }
+.sec-cab.centro { margin-left: auto; margin-right: auto; text-align: center; }
+.sec-cab h2 { font-size: clamp(30px, 3.6vw, 42px); }
+.sec-cab p { margin-top: 16px; font-size: 17px; color: var(--texto-2); }
+.sobrancelha { display: inline-flex; align-items: center; gap: 10px; font: 700 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--verde); margin-bottom: 16px; }
+.sobrancelha::before { content: ""; width: 22px; height: 2px; background: var(--verde); border-radius: 2px; }
+.brilho-canto::before { content: ""; position: absolute; right: -160px; top: 0; width: 620px; height: 520px; background: radial-gradient(closest-side, rgba(130, 192, 58, .14), transparent); pointer-events: none; }
+
+/* simulador de raio */
+.sim { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; }
+.cartao { background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); box-shadow: var(--sombra); }
+.sim-ctrl { padding: 30px; }
+.sim-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.sim-topo label { font-weight: 700; color: var(--titulo); }
+.sim-km { font: 800 30px var(--sans); color: var(--titulo); letter-spacing: -.02em; }
+.sim-km small { font-size: 16px; color: var(--texto-2); font-weight: 600; }
+.faixa { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 99px; margin: 22px 0 18px; background: linear-gradient(90deg, var(--verde) 0 var(--p, 20%), var(--linha) var(--p, 20%) 100%); cursor: pointer; }
+.faixa::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 5px solid var(--verde); box-shadow: 0 4px 12px rgba(62, 139, 34, .35); }
+.faixa::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 5px solid var(--verde); box-shadow: 0 4px 12px rgba(62, 139, 34, .35); }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.presets button { font: 600 13.5px var(--sans); border-radius: 999px; padding: 8px 14px; border: 1px solid var(--linha); background: #fff; color: var(--texto); cursor: pointer; transition: all .15s; }
+.presets button:hover { border-color: var(--lima); }
+.presets button[aria-pressed="true"] { background: var(--degrade); color: #fff; border-color: transparent; box-shadow: 0 6px 16px rgba(62, 139, 34, .3); }
+.sim-lista-tit { margin: 28px 0 12px; font: 700 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--texto-3); }
+.cidades { display: grid; gap: 10px; }
+.cidade { display: grid; grid-template-columns: 1fr 110px 62px; align-items: center; gap: 14px; font-size: 14.5px; color: var(--texto-3); transition: color .25s; }
+.cidade .barra { height: 6px; border-radius: 99px; background: var(--linha); overflow: hidden; }
+.cidade .barra i { display: block; height: 100%; border-radius: 99px; background: #cdd3cb; transition: width .4s, background .25s; }
+.cidade .km { font: 600 13px var(--mono); text-align: right; }
+.cidade.dentro { color: var(--texto); }
+.cidade.dentro .barra i { background: var(--degrade); }
+.cidade.dentro .km { color: var(--verde); }
+.sim-res { padding: 30px; border-radius: var(--raio); color: #e9f3e4; background: radial-gradient(circle at 85% 0%, rgba(130, 192, 58, .25), transparent 50%), linear-gradient(160deg, #123d1f, #0a2613 60%, #061a0c); box-shadow: 0 30px 60px rgba(7, 26, 13, .28); display: flex; flex-direction: column; }
+.sim-res .rot { font-size: 14px; color: #a9c2a6; }
+.grande { font: 800 52px/1 var(--sans); color: #fff; letter-spacing: -.03em; margin-top: 8px; }
+.grande small { font-size: 18px; color: #a9c2a6; font-weight: 600; letter-spacing: 0; }
+.barra-res { height: 10px; border-radius: 99px; background: rgba(255, 255, 255, .1); margin: 16px 0 26px; overflow: hidden; }
+.barra-res i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--lima-2), var(--lima)); transition: width .45s cubic-bezier(.2, .8, .2, 1); }
+.sim-frase { font-size: 15px; color: #cfe0cb; margin-bottom: 26px; }
+.sim-frase b { color: #fff; }
+.sim-res .btn { margin-top: auto; align-self: stretch; }
+.nota-exemplo { margin-top: 14px; font: 500 11.5px var(--mono); color: var(--texto-3); }
+.sim-res .nota-exemplo { color: #84a181; }
+
+/* números */
+.numeros { display: grid; grid-template-columns: repeat(3, 1fr); }
+.numero { padding: 6px 32px 6px 0; }
+.numero + .numero { border-left: 1px solid var(--linha); padding-left: 32px; }
+.numero b { display: block; font: 800 clamp(48px, 5vw, 64px)/1 var(--sans); letter-spacing: -.04em; color: transparent; background: var(--degrade-forte); -webkit-background-clip: text; background-clip: text; }
+.numero span { display: block; margin-top: 12px; color: var(--texto-2); font-size: 15px; }
+.cats { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 10px; }
+.cats span { display: inline-flex; align-items: center; gap: 8px; font: 600 14px var(--sans); color: var(--marca-escura); background: var(--suave); border-radius: 999px; padding: 8px 16px 8px 12px; }
+.cats .i { width: 19px; height: 19px; color: var(--verde); }
+.cats span i { font: 500 12px var(--mono); font-style: normal; color: var(--texto-3); margin-left: 6px; }
+
+/* problema: comparação */
+.compara { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+.op { padding: 30px; border-radius: var(--raio); }
+.op h3 { font-size: 20px; display: flex; align-items: center; gap: 12px; }
+.op-ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--cinza); border: 1px solid var(--linha); color: var(--texto-2); flex: none; }
+.op ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 13px; }
+.op li { display: flex; gap: 12px; font-size: 15px; color: var(--texto-2); line-height: 1.45; }
+.op li::before { content: ""; flex: none; width: 14px; height: 2px; background: #c9cec7; margin-top: 11px; }
+.op-dq { position: relative; color: #fff; background: var(--degrade-forte); box-shadow: 0 26px 60px rgba(62, 139, 34, .35); transform: translateY(-10px); }
+.op-dq h3 { color: #fff; }
+.op-dq .op-ic { background: rgba(255, 255, 255, .18); color: #fff; }
+.op-carinha { width: 42px; height: 42px; flex: none; border-radius: 12px; box-shadow: 0 6px 16px rgba(7, 26, 13, .25); }
+.op-dq li { color: #f1f8ec; }
+.op-dq li::before { width: 18px; height: 18px; margin-top: 1px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233e8b22' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat; border-radius: 50%; }
+.op-dq .btn { margin-top: 26px; width: 100%; }
+.etiqueta { position: absolute; top: -13px; right: 22px; background: #fff; color: var(--verde); font: 700 12px var(--sans); padding: 6px 12px; border-radius: 999px; box-shadow: 0 6px 16px rgba(15, 61, 32, .15); display: flex; gap: 7px; align-items: center; }
+.etiqueta::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--verde); }
+.personas { margin-top: 56px; display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 20px; align-items: stretch; }
+.personas .intro { align-self: center; color: var(--texto-2); font-size: 16px; }
+.personas .intro h3 { font-size: 22px; margin-bottom: 10px; }
+.persona { padding: 24px 26px; }
+.persona header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.persona h4 { margin: 0; font: 700 17px var(--sans); color: var(--titulo); }
+.papel { font: 600 11.5px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--verde); background: var(--suave); padding: 5px 10px; border-radius: 999px; }
+.persona p { margin-top: 10px; font-size: 14.5px; color: var(--texto-2); }
+.persona .valor { margin-top: 16px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.persona .valor b { font: 800 28px var(--sans); color: var(--titulo); letter-spacing: -.02em; }
+.persona .valor s { color: var(--texto-3); font-size: 14px; }
+
+/* faixa verde: três promessas */
+.faixa-verde { position: relative; overflow: hidden; color: #fff; background: radial-gradient(circle at 12% 0%, rgba(180, 236, 108, .35), transparent 40%), var(--degrade-forte); }
+.faixa-verde::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px); background-size: 48px 48px; pointer-events: none; }
+.faixa-verde .wrap { position: relative; }
+.faixa-verde h2 { color: #fff; }
+.faixa-verde .sec-cab p { color: #e5f2dd; }
+.promessas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.vidro { padding: 26px; border-radius: var(--raio); background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .24); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; flex-direction: column; }
+.vidro .ic { width: 48px; height: 48px; border-radius: 14px; background: #fff; color: var(--verde); box-shadow: 0 10px 24px rgba(7, 26, 13, .18); display: grid; place-items: center; margin-bottom: 18px; }
+.vidro .ic .i { width: 24px; height: 24px; stroke-width: 1.9; }
+.vidro h3 { color: #fff; font-size: 19px; line-height: 1.25; letter-spacing: -.015em; }
+.vidro h3 em { font-style: italic; color: var(--lima-2); }
+.vidro p { margin-top: 10px; font-size: 14.5px; color: #e8f3e1; line-height: 1.55; }
+.vidro .mini { margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .2); }
+.vidro .legenda { margin-top: 12px; font: 500 11px var(--mono); color: rgba(255, 255, 255, .7); }
+.mini-lista { display: grid; gap: 8px; margin-top: 20px; }
+.mini-lista div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 10px; background: rgba(255, 255, 255, .14); font-size: 13.5px; }
+.mini-lista div span:last-child { font: 600 12.5px var(--mono); color: var(--lima-2); white-space: nowrap; }
+.balao { max-width: 84%; padding: 9px 13px; border-radius: 16px; font-size: 13.5px; line-height: 1.4; margin-top: 8px; }
+.balao.ele { background: rgba(255, 255, 255, .16); border-bottom-left-radius: 5px; }
+.balao.eu { margin-left: auto; background: #fff; color: var(--titulo); border-bottom-right-radius: 5px; }
+.balao.eu small { display: block; text-align: right; font: 600 10.5px var(--mono); color: var(--verde-2); margin-top: 3px; }
+.mini-aval { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .14); }
+.estrelas { color: #ffe27a; letter-spacing: 2px; font-size: 17px; }
+.mini-aval b { display: block; font-size: 14px; }
+.mini-aval small { color: #d6e9cf; font-size: 12.5px; }
+.pill-ok { font: 700 12px var(--sans); background: #fff; color: var(--verde); padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+
+/* recursos */
+.anuncio-grande { display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px; align-items: center; padding: 44px; margin-bottom: 20px; }
+.anuncio-grande h3 { font-size: clamp(24px, 2.4vw, 30px); }
+.anuncio-grande p { margin-top: 14px; color: var(--texto-2); font-size: 16px; }
+.tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font: 600 12.5px var(--sans); color: var(--marca-escura); background: var(--suave); border-radius: 999px; padding: 6px 12px; }
+.mock-anuncio { border-radius: 16px; border: 1px solid var(--linha); background: #fff; box-shadow: 0 20px 50px rgba(15, 61, 32, .12); padding: 18px; }
+.mock-top { display: flex; gap: 14px; align-items: center; }
+.mock-foto { width: 64px; height: 64px; border-radius: 12px; background: var(--suave) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%233e8b22' stroke-width='9' stroke-linejoin='round'%3E%3Crect x='34' y='58' width='132' height='62' rx='18' fill='%23b4ec6c'/%3E%3Crect x='26' y='102' width='148' height='44' rx='14' fill='%2382c03a'/%3E%3Crect x='10' y='84' width='34' height='74' rx='15' fill='%23b4ec6c'/%3E%3Crect x='156' y='84' width='34' height='74' rx='15' fill='%23b4ec6c'/%3E%3C/svg%3E") center / 46px no-repeat; flex: none; }
+.mock-top h4 { margin: 0; font: 700 16px var(--sans); color: var(--titulo); }
+.mock-top small { color: var(--texto-3); font-size: 13px; }
+.mock-status { margin-left: auto; font: 700 12px var(--sans); color: var(--verde); background: var(--suave); border: 1px solid #cfe5c1; padding: 5px 10px; border-radius: 999px; align-self: flex-start; }
+.anuncio-grande .nota-exemplo { margin-top: 12px; font-size: 11.5px; color: var(--texto-3); }
+.mock-campos { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mock-campos div { border: 1px solid var(--linha); border-radius: 10px; padding: 10px 12px; background: var(--suave-2); }
+.mock-campos small { display: block; font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--texto-3); }
+.mock-campos b { font-size: 15px; color: var(--titulo); }
+.etapas { margin-top: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.etapas span { font: 600 11.5px var(--sans); color: var(--texto-3); text-align: center; padding-top: 10px; border-top: 4px solid var(--linha); }
+.etapas span.feito { color: var(--verde); border-top-color: var(--verde-2); }
+.grade-recursos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.rec { padding: 26px; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
+.rec:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(15, 61, 32, .1); }
+.rec .ic { width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; background: linear-gradient(145deg, #f4faef, #e1f0d4); border: 1px solid #d3e8c3; color: var(--verde); margin-bottom: 18px; transition: background .25s, color .25s, border-color .25s, transform .25s, box-shadow .25s; }
+.rec .ic .i { width: 26px; height: 26px; stroke-width: 1.9; }
+.rec:hover .ic { background: var(--degrade); color: #fff; border-color: transparent; transform: rotate(-5deg); box-shadow: 0 10px 22px rgba(62, 139, 34, .3); }
+.rec h3 { font-size: 18px; letter-spacing: -.015em; line-height: 1.25; }
+.rec p { margin-top: 8px; font-size: 14.5px; color: var(--texto-2); }
+.rec .rodape-rec { margin-top: auto; padding-top: 18px; }
+.mini-chip { display: inline-flex; align-items: center; gap: 8px; font: 600 12.5px var(--mono); color: var(--marca-escura); background: var(--suave-2); border: 1px solid var(--linha); border-radius: 10px; padding: 8px 12px; }
+.nota-bar { display: flex; align-items: center; gap: 12px; font: 700 13px var(--mono); color: var(--verde); }
+.nota-bar i { flex: 1; height: 6px; border-radius: 99px; background: var(--linha); position: relative; overflow: hidden; }
+.nota-bar i::after { content: ""; position: absolute; inset: 0 16% 0 0; background: var(--degrade); border-radius: 99px; }
+.precos { display: flex; align-items: flex-end; gap: 5px; height: 42px; }
+.precos i { flex: 1; background: #d9e6d1; border-radius: 4px 4px 0 0; }
+.precos i:last-child { background: var(--degrade); }
+
+/* confiança */
+.confianca { background: linear-gradient(180deg, var(--suave) 0%, #fff 60%); }
+.perguntas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.pergunta { padding: 26px; }
+.pergunta .ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: var(--degrade); color: #fff; box-shadow: 0 8px 18px rgba(62, 139, 34, .25); margin-bottom: 16px; }
+.pergunta h3 { font-size: 17px; letter-spacing: -.01em; line-height: 1.3; }
+.pergunta p { margin-top: 10px; font-size: 14.5px; color: var(--texto-2); }
+.pergunta p b { color: var(--verde); }
+.blindagem { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.blindagem .rot { font: 600 12px var(--mono); color: var(--texto-3); margin-right: 6px; text-transform: uppercase; letter-spacing: .1em; }
+.blindagem span:not(.rot) { font: 600 12.5px var(--mono); color: var(--marca-escura); border: 1px solid var(--linha); background: #fff; border-radius: 8px; padding: 6px 10px; }
+.dica { margin-top: 24px; display: flex; gap: 14px; align-items: center; padding: 16px 20px; border-radius: 14px; background: #fff; border: 1px dashed #bcd8a8; color: var(--texto-2); font-size: 15px; }
+.dica b { font: 700 12px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--verde); white-space: nowrap; }
+
+/* qualidade */
+.qualidade { background: var(--cinza); }
+.testes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.teste { padding: 26px; position: relative; }
+.teste .rot { font: 700 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--texto-3); }
+.teste .val { margin-top: 14px; font: 800 40px/1 var(--sans); letter-spacing: -.03em; color: var(--titulo); }
+.teste .val small { font-size: 17px; color: var(--texto-3); font-weight: 700; }
+.teste p { margin-top: 12px; font-size: 14.5px; color: var(--texto-2); }
+.teste.dq-borda { border: 1.5px solid var(--verde-2); box-shadow: 0 0 0 4px rgba(130, 192, 58, .14), var(--sombra); }
+.teste .etiqueta { right: 16px; }
+.medidas { margin-top: 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.medida { padding: 20px 22px; display: flex; gap: 14px; align-items: baseline; }
+.medida b { font: 800 26px var(--sans); color: var(--verde); letter-spacing: -.02em; white-space: nowrap; }
+.medida b small { font-size: 14px; }
+.medida span { font-size: 13.5px; color: var(--texto-2); line-height: 1.4; }
+.nota-nav { margin-top: 18px; text-align: center; font-size: 14px; color: var(--texto-2); max-width: 860px; margin-left: auto; margin-right: auto; }
+.stack-tit { margin: 64px 0 20px; text-align: center; }
+.stack-tit h3 { font-size: 26px; }
+.stack { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.camada { padding: 20px; }
+.camada .rot { font: 700 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--verde); }
+.camada ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; }
+.camada li { font-size: 14px; color: var(--texto); display: flex; gap: 8px; align-items: center; }
+.camada li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--lima); flex: none; }
+.commits { margin-top: 20px; padding: 28px 30px; }
+.commits-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.commits-cab h3 { font-size: 20px; }
+.commits-cab h3 span { color: var(--verde); }
+.commits-cab small { font: 500 12px var(--mono); color: var(--texto-3); }
+.grafico { overflow-x: auto; padding-bottom: 4px; }
+.barras { display: grid; grid-template-columns: repeat(26, minmax(22px, 1fr)); gap: 5px; align-items: end; min-width: 700px; height: 170px; }
+.dia { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 6px; }
+.dia .q { font: 600 10.5px var(--mono); color: var(--texto-2); }
+.dia .b { width: 100%; border-radius: 6px 6px 3px 3px; background: var(--degrade); min-height: 3px; transform-origin: bottom; transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+.dia .b.zero { background: var(--linha); }
+.dias-rot { display: grid; grid-template-columns: repeat(26, minmax(22px, 1fr)); gap: 5px; min-width: 700px; margin-top: 8px; }
+.dias-rot span { font: 500 10px var(--mono); color: var(--texto-3); text-align: center; }
+.sprints { display: grid; grid-template-columns: repeat(26, minmax(22px, 1fr)); gap: 5px; min-width: 700px; margin-top: 12px; }
+.sprints div { height: 4px; border-radius: 4px; }
+.sprints p { font: 500 11px var(--mono); color: var(--texto-2); margin-top: 6px; }
+.sp1 { grid-column: 1 / 19; }
+.sp1 div { background: var(--verde-2); }
+.sp2 { grid-column: 19 / 27; }
+.sp2 div { background: var(--lima); opacity: .6; }
+
+/* equipe */
+.equipe-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: start; }
+.bytecard { position: relative; overflow: hidden; color: #fff; padding: 36px; border-radius: 24px; background: radial-gradient(circle at 100% 100%, rgba(7, 26, 13, .35), transparent 55%), var(--degrade-forte); box-shadow: 0 30px 70px rgba(62, 139, 34, .3); }
+.bytecard .selo { background: rgba(255, 255, 255, .18); color: #fff; }
+.bytecard h3 { color: #fff; font-size: 28px; line-height: 1.15; }
+.bytecard p { margin-top: 14px; color: #eaf5e3; font-size: 15.5px; }
+.bytecard .fatos { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bytecard .fatos div { background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .22); border-radius: 14px; padding: 14px; }
+.bytecard .fatos b { display: block; font: 800 24px var(--sans); }
+.bytecard .fatos span { font-size: 13px; color: #dcecd4; }
+.bytecard .btn { margin-top: 28px; width: 100%; }
+.pessoas { display: grid; gap: 10px; }
+.pessoa { padding: 16px 20px; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; }
+.avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font: 700 14px var(--sans); color: #fff; background: var(--degrade); }
+.pessoa b { display: block; font-size: 15px; color: var(--titulo); }
+.pessoa span { font-size: 13.5px; color: var(--texto-2); }
+.pessoa .avatar { color: #fff; font-size: 14px; }
+.pessoa .func { font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--verde); background: var(--suave); padding: 5px 9px; border-radius: 999px; white-space: nowrap; align-self: start; }
+.proximos { margin-top: 56px; }
+.proximos h3 { font-size: 22px; margin-bottom: 18px; }
+.passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.passo { padding: 20px; }
+.passo .n { font: 700 12px var(--mono); color: var(--verde); }
+.passo b { display: block; margin-top: 8px; font-size: 15px; color: var(--titulo); line-height: 1.3; }
+.passo span { display: block; margin-top: 6px; font-size: 13.5px; color: var(--texto-2); }
+
+/* dúvidas */
+.duvidas { background: var(--cinza); }
+.duvidas-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: start; }
+.duvidas-grid .sec-cab { position: sticky; top: 110px; margin-bottom: 0; }
+.duvidas-grid .sec-cab a { color: var(--verde); font-weight: 700; }
+.faq { background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); box-shadow: var(--sombra); overflow: hidden; }
+.faq details + details { border-top: 1px solid var(--linha); }
+.faq summary { list-style: none; cursor: pointer; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700; color: var(--titulo); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--linha); display: grid; place-items: center; font: 500 18px/1 var(--sans); color: var(--texto-2); transition: transform .25s, background .25s, color .25s; }
+.faq details[open] summary::after { transform: rotate(45deg); background: var(--verde); color: #fff; border-color: var(--verde); }
+.faq details p { padding: 0 24px 22px; color: var(--texto-2); font-size: 15px; }
+
+/* chamada final */
+.cta { position: relative; overflow: hidden; color: #fff; text-align: center; padding: 110px 0; background: radial-gradient(circle at 20% 0%, rgba(180, 236, 108, .35), transparent 45%), radial-gradient(circle at 90% 100%, rgba(7, 26, 13, .35), transparent 50%), var(--degrade-forte); }
+.cta::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at center, #000, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at center, #000, transparent 75%); }
+.cta .wrap { position: relative; }
+.cta h2 { color: #fff; font-size: clamp(36px, 5vw, 62px); line-height: 1.03; max-width: 820px; margin: 0 auto; }
+.cta p { margin-top: 18px; font-size: 18px; color: #eaf5e3; }
+.cta .btn { margin-top: 32px; }
+.cta small { display: block; margin-top: 18px; color: #d8ebcf; font-size: 14.5px; }
+.cta-caixa { position: absolute; right: max(0px, calc(50vw - 700px)); bottom: -24px; width: 300px; opacity: .95; filter: drop-shadow(0 30px 40px rgba(7, 26, 13, .35)); pointer-events: none; }
+.faixa-fim { background: var(--cinza); padding: 40px 0; }
+.faixa-fim .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.faixa-fim h3 { font-size: 24px; }
+.faixa-fim p { margin-top: 8px; color: var(--texto-2); max-width: 520px; }
+.faixa-fim .acoes { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* rodapé */
+.rodape { background: radial-gradient(circle at 85% 0%, rgba(62, 139, 34, .25), transparent 45%), var(--escuro-2); color: #a7b8a4; padding: 64px 0 28px; }
+.rodape-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+.rodape img { height: 32px; width: auto; }
+.rodape p { margin-top: 14px; font-size: 14.5px; max-width: 300px; }
+.rodape h4 { margin: 0 0 14px; font: 700 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #6f8a6c; }
+.rodape ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.rodape ul a { color: #dce8d9; font-size: 14.5px; }
+.rodape ul a:hover { color: var(--lima); }
+.rodape-base { margin-top: 48px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .08); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13.5px; }
+.rodape-base a { color: var(--lima); font-weight: 600; }
+
+/* entrada ao rolar */
+.sobe { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
+.sobe.visivel { opacity: 1; transform: none; }
+.atraso-1 { transition-delay: .08s; } .atraso-2 { transition-delay: .16s; } .atraso-3 { transition-delay: .24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sobe { opacity: 1; transform: none; transition: none; }
+  .chip, .ponto-vivo { animation: none; }
+  .dia .b, .barra-res i, .cidade .barra i { transition: none; }
+}
+
+/* tablet */
+@media (max-width: 1080px) {
+  .nav { display: none; }
+  .menu-btn { display: block; }
+  .topo-in > .btn { display: none; }
+  .menu-cel { position: absolute; top: 70px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--linha); box-shadow: 0 20px 40px rgba(15, 61, 32, .1); padding: 10px 24px 22px; }
+  .menu-cel.aberto { display: grid; }
+  .menu-cel a { padding: 13px 0; border-bottom: 1px solid var(--linha); font-weight: 600; color: var(--titulo); }
+  .menu-cel .btn { margin-top: 16px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .vitrine { height: 480px; max-width: 760px; }
+  .navegador { right: 0; width: 88%; }
+  .sim, .equipe-grid, .duvidas-grid { grid-template-columns: 1fr; }
+  .duvidas-grid .sec-cab { position: static; }
+  .compara, .promessas, .perguntas, .grade-recursos { grid-template-columns: 1fr 1fr; }
+  .op-dq { transform: none; grid-column: 1 / -1; }
+  .anuncio-grande { grid-template-columns: 1fr; padding: 32px; }
+  .testes, .medidas, .passos { grid-template-columns: 1fr 1fr; }
+  .stack { grid-template-columns: repeat(3, 1fr); }
+  .personas { grid-template-columns: 1fr 1fr; }
+  .personas .intro { grid-column: 1 / -1; }
+  .rodape-grid { grid-template-columns: 1fr 1fr; }
+  .cta-caixa { width: 240px; opacity: .35; }
+}
+/* celular */
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .topo .logo img { height: 26px; }
+  .hero { padding: 36px 0 60px; }
+  .hero-sub { font-size: 16.5px; }
+  .checks { grid-template-columns: 1fr; }
+  .hero-acoes .btn { width: 100%; }
+  .vitrine { height: 360px; }
+  .navegador { width: 96%; top: 40px; padding: 5px; border-radius: 12px; }
+  .nav-barra { padding: 2px 4px 6px; }
+  .nav-barra .url { font-size: 10px; }
+  .celular { width: 128px; border-radius: 24px; padding: 6px; }
+  .celular::before { width: 40px; height: 11px; top: 11px; }
+  .celular img { border-radius: 19px; }
+  .chip-1 { left: auto; right: 0; top: 0; padding: 9px 12px; }
+  .chip-1 b { font-size: 18px; }
+  .chip-2 { right: 6px; bottom: 6px; padding: 9px 12px; }
+  .chip-2 b { font-size: 18px; }
+  .secao { padding: 72px 0; }
+  .sim-ctrl, .sim-res { padding: 22px; }
+  .cidade { grid-template-columns: 1fr 70px 56px; gap: 10px; }
+  .numeros { grid-template-columns: 1fr; gap: 26px; }
+  .numero + .numero { border-left: 0; padding-left: 0; border-top: 1px solid var(--linha); padding-top: 26px; }
+  .compara, .promessas, .perguntas, .grade-recursos, .testes, .medidas, .passos, .personas, .rodape-grid { grid-template-columns: 1fr; }
+  .stack { grid-template-columns: 1fr 1fr; }
+  .anuncio-grande { padding: 22px; gap: 26px; }
+  .bytecard { padding: 26px; }
+  .bytecard .fatos { grid-template-columns: 1fr 1fr; }
+  .pessoa { grid-template-columns: 38px 1fr; }
+  .pessoa .func { grid-column: 2; justify-self: start; }
+  .avatar { width: 38px; height: 38px; }
+  .cta { padding: 80px 0; }
+  .cta-caixa { display: none; }
+  .faixa-fim .acoes .btn { flex: 1; }
+}
+</style>
+</head>
+<body>
+<svg id="icones" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-mensagens" viewBox="0 0 24 24"><path d="M20 12.4a7.6 7.6 0 0 1-11 6.8L4.4 20.6l1.4-4.5A7.6 7.6 0 1 1 20 12.4z"/></symbol><symbol id="i-grupo" viewBox="0 0 24 24"><path d="M9 11.4a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4M3.4 19.4c0-3.3 2.5-5.1 5.6-5.1s5.6 1.8 5.6 5.1M16 11a2.6 2.6 0 1 0 0-5.2M17.4 14.5c2 .5 3.2 2 3.2 4.4"/></symbol><symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11zM12 12.6a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2"/></symbol><symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L12 16.6 6.8 19.5 8 13.7l-4.4-4 5.9-.7z"/></symbol><symbol id="i-medalha" viewBox="0 0 24 24"><path d="M12 21.2a5.4 5.4 0 1 0 0-10.8 5.4 5.4 0 0 0 0 10.8zM9 10.9 6.6 3.2h3.8L12 7.4M15 10.9l2.4-7.7h-3.8L12 7.4M12 13.6v4"/></symbol><symbol id="i-sacola" viewBox="0 0 24 24"><path d="M6 8h12l-1 11.4H7zM9 8V6.4a3 3 0 0 1 6 0V8"/></symbol><symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M4 11.6V5.2A1.2 1.2 0 0 1 5.2 4h6.4l8.4 8.4-7.6 7.6z"/><circle cx="8.4" cy="8.4" r="1.2"/></symbol><symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.4-4.4"/></symbol><symbol id="i-microfone" viewBox="0 0 24 24"><path d="M12 3.6a3 3 0 0 0-3 3v5.2a3 3 0 0 0 6 0V6.6a3 3 0 0 0-3-3zM6.4 11.4a5.6 5.6 0 0 0 11.2 0M12 17v3.4M9 20.4h6"/></symbol><symbol id="i-verificado" viewBox="0 0 24 24"><path d="M12 3.4l7 2.8v5.2c0 4.3-2.9 7.7-7 9.2-4.1-1.5-7-4.9-7-9.2V6.2z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></symbol><symbol id="i-sino" viewBox="0 0 24 24"><path d="M17.6 10.4a5.6 5.6 0 1 0-11.2 0c0 5-2.1 6.4-2.1 6.4h15.4s-2.1-1.4-2.1-6.4zM13.6 19.6a1.9 1.9 0 0 1-3.2 0"/></symbol><symbol id="i-compartilhar" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/></symbol><symbol id="i-acessibilidade" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="1.8"/><path d="M5 8.6l7 1.5 7-1.5M12 10.1v4.8M12 14.9l-3.4 5.7M12 14.9l3.4 5.7"/></symbol><symbol id="i-telefone" viewBox="0 0 24 24"><path d="M6.4 4.2 9 4.9l1 3.4-2 1.6a11 11 0 0 0 6.1 6.1l1.6-2 3.4 1 .7 2.6a2 2 0 0 1-2.2 2.4C11.7 19.4 4.6 12.3 4 6.4a2 2 0 0 1 2.4-2.2z"/></symbol><symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3.2 5 6v5.6c0 4.3 2.9 7.6 7 9.2 4.1-1.6 7-4.9 7-9.2V6z"/><path d="m9.2 12.1 2 2 3.8-3.9"/></symbol><symbol id="i-lixeira" viewBox="0 0 24 24"><path d="M5 7.2h14M9.8 7.2V5.4a1 1 0 0 1 1-1h2.4a1 1 0 0 1 1 1v1.8M7 7.2l.8 11.4a1.5 1.5 0 0 0 1.5 1.4h5.4a1.5 1.5 0 0 0 1.5-1.4L17 7.2M10.3 11v5.4M13.7 11v5.4"/></symbol><symbol id="i-trocar" viewBox="0 0 24 24"><path d="M19.4 11A7.5 7.5 0 0 0 6 7.2L4.6 8.6M4.6 4.6v4h4M4.6 13a7.5 7.5 0 0 0 13.4 3.8l1.4-1.4M19.4 19.4v-4h-4"/></symbol><symbol id="i-casa" viewBox="0 0 24 24"><path d="M3.4 10.6 12 3.6l8.6 7M5.4 9.1v9.7a1.4 1.4 0 0 0 1.4 1.4h10.4a1.4 1.4 0 0 0 1.4-1.4V9.1M9.8 20.2v-5.6h4.4v5.6"/></symbol><symbol id="i-eletronicos" viewBox="0 0 24 24"><path d="M8.3 3h7.4a1.6 1.6 0 0 1 1.6 1.6v14.8A1.6 1.6 0 0 1 15.7 21H8.3a1.6 1.6 0 0 1-1.6-1.6V4.6A1.6 1.6 0 0 1 8.3 3zM10.6 17.8h2.8"/></symbol><symbol id="i-moda" viewBox="0 0 24 24"><path d="M9.2 3.4 12 5.3l2.8-1.9 4.4 2.7-1.9 3.1-1.6-1v11.4H8.3V8.2l-1.6 1L4.8 6.1z"/></symbol><symbol id="i-veiculos" viewBox="0 0 24 24"><path d="M4.6 13.4h14.8M6.6 17h11M7.2 17v2.2M16.8 17v2.2M6.4 13.4l1.9-4.6A1.6 1.6 0 0 1 9.8 7.8h4.4a1.6 1.6 0 0 1 1.5 1l1.9 4.6v3.6H6.4z"/></symbol><symbol id="i-livros" viewBox="0 0 24 24"><path d="M4 5.6A1.6 1.6 0 0 1 5.6 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-1.9H4zM20 5.6A1.6 1.6 0 0 0 18.4 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-1.9h6z"/></symbol><symbol id="i-games" viewBox="0 0 24 24"><path d="M9.4 8.2h5.2a5.4 5.4 0 0 1 5.4 5.4v.6a2.9 2.9 0 0 1-5.2 1.8l-.6-.8H9.8l-.6.8A2.9 2.9 0 0 1 4 14.2v-.6a5.4 5.4 0 0 1 5.4-5.4zM7.6 12.4h2.2M8.7 11.3v2.2M14.6 12.4h1.6"/></symbol><symbol id="i-servicos" viewBox="0 0 24 24"><path d="M14.6 3.6a4.2 4.2 0 0 0 5.4 5.4l1.2 1.2-3 3-1.2-1.2a4.2 4.2 0 0 1-5.4-5.4zM11.2 11.4 3.5 19a1.9 1.9 0 0 0 2.7 2.7l7.6-7.7"/></symbol><symbol id="i-outros" viewBox="0 0 24 24"><path d="M5.4 5.4h4.2v4.2H5.4zM14.4 5.4h4.2v4.2h-4.2zM5.4 14.4h4.2v4.2H5.4zM14.4 14.4h4.2v4.2h-4.2z"/></symbol></svg>
+
+<header class="topo" id="topoSite">
+  <div class="wrap topo-in">
+    <a class="logo" href="#inicio" aria-label="DesapegaUai, voltar ao início"><img src="img/marca/logo-principal.svg" alt="DesapegaUai" width="140" height="30"></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#simulador">Simulador</a>
+      <a href="#problema">Problema</a>
+      <a href="#solucao">Solução</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#qualidade">Qualidade</a>
+      <a href="#equipe">Equipe</a>
+    </nav>
+    <a class="btn btn-verde btn-pequeno" href="https://desapegauai.com.br" target="_blank" rel="noopener">Acessar o site <span class="seta" aria-hidden="true">→</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuCel">Menu ☰</button>
+    <div class="menu-cel" id="menuCel">
+      <a href="#simulador">Simulador</a>
+      <a href="#problema">Problema</a>
+      <a href="#solucao">Solução</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#confianca">Confiança</a>
+      <a href="#qualidade">Qualidade</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a class="btn btn-verde" href="https://desapegauai.com.br" target="_blank" rel="noopener">Acessar o site <span class="seta" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- início -->
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div class="sobe">
+        <span class="selo"><span class="ponto-vivo" aria-hidden="true"></span>No ar em desapegauai.com.br · Viçosa e região</span>
+        <h1>Desapegue do que não usa. <span class="linha2">Encontre perto de você</span></h1>
+        <p class="hero-sub">Classificados de usados entre pessoas da mesma região. Você vê primeiro o que está perto, conversa em tempo real com quem vende e combina a entrega direto com a pessoa.</p>
+        <div class="hero-acoes">
+          <a class="btn btn-verde" href="https://desapegauai.com.br" target="_blank" rel="noopener">Acessar desapegauai.com.br <span class="seta" aria-hidden="true">→</span></a>
+          <a class="btn btn-linha" href="#simulador">Ver até onde a busca vai</a>
+        </div>
+        <div class="checks">
+          <span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sem cadastro para ver os anúncios</span>
+          <span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Conta Google para anunciar</span>
+        </div>
+      </div>
+      <div class="vitrine sobe atraso-2" aria-label="Telas reais do site">
+        <div class="navegador">
+          <div class="nav-barra"><span aria-hidden="true"><i></i><i></i><i></i></span><span class="url">desapegauai.com.br</span></div>
+          <img src="img/telas/computador-inicio.webp" alt="Página inicial do DesapegaUai com busca, categorias e anúncios da região" width="2732" height="1536">
+        </div>
+        <div class="celular"><img src="img/telas/celular-chat.webp" alt="Conversa entre comprador e vendedor no celular" width="780" height="1688"></div>
+        <div class="chip chip-1"><span class="ponto-vivo" aria-hidden="true"></span><div><b>142</b><small>cidades da Zona da Mata</small></div></div>
+        <div class="chip chip-2"><div class="rot">mensagem entregue em</div><b>143 ms</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- simulador de raio -->
+  <section class="secao brilho-canto" id="simulador">
+    <div class="wrap">
+      <div class="sec-cab sobe">
+        <h2>Até onde vai <span class="dq">a sua busca</span>?</h2>
+        <p>Arraste e veja quantas cidades e bairros da Zona da Mata entram no raio, a partir do centro de Viçosa. É a mesma conta de distância que o site faz.</p>
+      </div>
+      <div class="sim">
+        <div class="cartao sim-ctrl sobe">
+          <div class="sim-topo"><label for="raio">Raio de busca</label><span class="sim-km"><span id="kmTxt">5</span> <small>km</small></span></div>
+          <input class="faixa" type="range" id="raio" min="0" max="20" step="1" value="3" aria-describedby="kmTxt">
+          <div class="presets" id="presets" aria-label="Distâncias prontas"></div>
+          <div class="sim-lista-tit">Cidades mais perto de Viçosa</div>
+          <div class="cidades" id="cidades"></div>
+          <p class="nota-exemplo">distância em linha reta até o centro de cada cidade · dados do sistema (142 cidades, 7.962 bairros)</p>
+        </div>
+        <div class="sim-res sobe atraso-1" aria-live="polite">
+          <span class="rot" id="resRot">No raio de 5 km</span>
+          <div class="grande" id="resCid">1 <small>de 142 cidades</small></div>
+          <div class="barra-res"><i id="barCid"></i></div>
+          <span class="rot">Bairros dentro do raio</span>
+          <div class="grande" id="resBai">71 <small>de 7.962</small></div>
+          <div class="barra-res"><i id="barBai"></i></div>
+          <p class="sim-frase" id="resFrase"></p>
+          <a class="btn btn-verde" href="https://desapegauai.com.br/mapa" target="_blank" rel="noopener">Ver o mapa de anúncios <span class="seta" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- números -->
+  <section class="secao" id="numeros" style="padding-top: 20px">
+    <div class="wrap">
+      <div class="sec-cab sobe">
+        <h2>Números do sistema, <span class="dq">conferidos no código</span>.</h2>
+        <p>Os três números abaixo saem do próprio sistema do DesapegaUai: onde ele funciona, como os anúncios se organizam e até onde a busca chega.</p>
+      </div>
+      <div class="numeros">
+        <div class="numero sobe"><b data-conta="142">142</b><span>cidades da Zona da Mata mineira, com 7.962 bairros cadastrados</span></div>
+        <div class="numero sobe atraso-1"><b data-conta="8">8</b><span>categorias, cada uma com 4 filtros próprios</span></div>
+        <div class="numero sobe atraso-2"><b data-conta="300">300</b><span>km de raio máximo; o padrão é 5 km, do mais perto para o mais longe</span></div>
+      </div>
+      <div class="cats sobe" aria-label="Categorias">
+        <span><svg class="i" aria-hidden="true"><use href="#i-casa"/></svg>Casa<i>móveis · eletrodomésticos</i></span><span><svg class="i" aria-hidden="true"><use href="#i-eletronicos"/></svg>Eletrônicos<i>celulares · notebooks</i></span><span><svg class="i" aria-hidden="true"><use href="#i-moda"/></svg>Moda<i>P · M · G · GG</i></span><span><svg class="i" aria-hidden="true"><use href="#i-veiculos"/></svg>Veículos<i>carros · bicicletas</i></span><span><svg class="i" aria-hidden="true"><use href="#i-livros"/></svg>Livros<i>didáticos · HQs</i></span><span><svg class="i" aria-hidden="true"><use href="#i-games"/></svg>Games<i>PlayStation · Xbox</i></span><span><svg class="i" aria-hidden="true"><use href="#i-servicos"/></svg>Serviços<i>reparos · aulas · frete</i></span><span><svg class="i" aria-hidden="true"><use href="#i-outros"/></svg>Outros<i>instrumentos · pets</i></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- problema -->
+  <section class="secao" id="problema">
+    <div class="wrap">
+      <div class="sec-cab sobe">
+        <h2>O desapego da cidade estava <span class="dq">espalhado em grupos</span>.</h2>
+        <p>Em Viçosa e região, a compra e venda de usados acontece principalmente em grupos de mensagens e de redes sociais. A troca existe, mas falta um lugar organizado para ela.</p>
+      </div>
+      <div class="compara">
+        <div class="cartao op sobe">
+          <h3><span class="op-ic"><svg class="i" aria-hidden="true"><use href="#i-mensagens"/></svg></span>Grupo de mensagens</h3>
+          <ul>
+            <li>Cada anúncio novo empurra os anteriores para cima</li>
+            <li>Busca limitada no meio da conversa</li>
+            <li>O telefone aparece para o grupo inteiro</li>
+            <li>Sem filtro de categoria, preço ou bairro</li>
+          </ul>
+        </div>
+        <div class="cartao op sobe atraso-1">
+          <h3><span class="op-ic"><svg class="i" aria-hidden="true"><use href="#i-grupo"/></svg></span>Grupo de rede social</h3>
+          <ul>
+            <li>O anúncio chega sem os dados que importam para decidir</li>
+            <li>A publicação alcança gente de outras cidades</li>
+            <li>Quem quer retirar perto de casa precisa garimpar</li>
+            <li>O contato sai do grupo e vai para o número pessoal</li>
+          </ul>
+        </div>
+        <div class="op op-dq sobe atraso-2">
+          <span class="etiqueta">Feito para Viçosa e região</span>
+          <h3><img class="op-carinha" src="img/marca/carinha-desapegauai.svg" alt="" width="42" height="42">DesapegaUai</h3>
+          <ul>
+            <li>Anúncio com fotos, preço, categoria e como levar</li>
+            <li>Os mais perto aparecem primeiro, também no mapa</li>
+            <li>Telefone e e-mail nunca aparecem: o contato é pelo chat</li>
+            <li>Avaliação de quem comprou no perfil de quem vende</li>
+          </ul>
+          <a class="btn btn-branco" href="https://desapegauai.com.br" target="_blank" rel="noopener">Acessar o site <span class="seta" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="personas">
+        <div class="intro sobe"><h3>A cada semestre, a cidade recebe e se despede de estudantes.</h3>Quem chega precisa montar a casa com pouco dinheiro; quem vai embora precisa vender rápido. As duas personas da pesquisa do projeto:</div>
+        <article class="cartao persona sobe atraso-1">
+          <header><h4>Larissa Andrade, 19</h4><span class="papel">compradora</span></header>
+          <p>No 1º período, recém-chegada, mora em uma república no bairro Ramos. Quer montar o quarto com usados.</p>
+          <div class="valor"><b>R$ 500</b><s>em vez de R$ 2.000 em novos</s></div>
+        </article>
+        <article class="cartao persona sobe atraso-2">
+          <header><h4>Diego Martins, 23</h4><span class="papel">vendedor</span></header>
+          <p>No 9º período, vai sair da cidade e precisa esvaziar o apartamento.</p>
+          <div class="valor"><b>3 semanas</b><s>até sair da cidade</s></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- solução: faixa verde -->
+  <section class="secao faixa-verde" id="solucao">
+    <div class="wrap">
+      <div class="sec-cab sobe">
+        <h2>Do anúncio à entrega, <span class="dq-claro">perto de casa</span>.</h2>
+        <p>Três promessas que o sistema cumpre, e dá para conferir no site.</p>
+      </div>
+      <div class="promessas">
+        <div class="vidro sobe">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-local"/></svg></span>
+          <h3>Você vê <em>primeiro</em> o que está perto.</h3>
+          <p>Pela localização do aparelho, com permissão, ou pela cidade e bairro escolhidos. No mapa, o ponto do anúncio fica a até cerca de 200 m do local real.</p>
+          <div class="mini">
+            <div class="mini-lista" style="margin-top:0">
+              <div><span>Sofá 3 lugares · R$ 780</span><span>0,3 km</span></div>
+              <div><span>Air fryer 4L · R$ 260</span><span>1,3 km</span></div>
+              <div><span>Ventilador de teto · R$ 120</span><span>1,4 km</span></div>
+            </div>
+            <p class="legenda">exemplo · anúncios de exemplo do sistema, vistos do bairro Ramos, em Viçosa</p>
+          </div>
+        </div>
+        <div class="vidro sobe atraso-1">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-mensagens"/></svg></span>
+          <h3>A mensagem chega em <em>143 ms</em>.</h3>
+          <p>Chat em tempo real com fotos, vídeos de até 25 MB e áudios de até 2 minutos. Enviada, entregue e lida, como nos aplicativos de mensagem.</p>
+          <div class="mini">
+            <div class="balao ele" style="margin-top:0">Oi! A air fryer ainda está disponível?</div>
+            <div class="balao eu">Está sim! Pode retirar aqui no Bom Jesus.<small>14:02 ✓✓</small></div>
+            <p class="legenda">exemplo ilustrativo da conversa</p>
+          </div>
+        </div>
+        <div class="vidro sobe atraso-2">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-estrela"/></svg></span>
+          <h3>Negócio com <em>compromisso</em>.</h3>
+          <p>Depois da venda, quem comprou dá de 1 a 5 estrelas e cada lado diz se o outro compareceu. A reputação fica no perfil público.</p>
+          <div class="mini">
+            <div class="mini-aval" style="margin-top:0"><div><span class="estrelas" aria-label="5 estrelas">★★★★★</span><b>Diego Martins</b><small>vendedor</small></div><span class="pill-ok">Compareceu ✓</span></div>
+            <p class="legenda">exemplo ilustrativo da avaliação</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- recursos -->
+  <section class="secao brilho-canto" id="recursos">
+    <div class="wrap">
+      <div class="sec-cab sobe">
+        <h2>Tudo do desapego <span class="dq">no mesmo lugar</span>.</h2>
+        <p>Do rascunho ao vendido, da busca à conversa, e com a IA do DesapegaUai ajudando a decidir o preço.</p>
+      </div>
+      <div class="cartao anuncio-grande sobe">
+        <div>
+          <h3>Cada anúncio, do rascunho ao vendido.</h3>
+          <p>Até 8 fotos, categoria com filtros, preço e como o item pode ser levado. Dá para salvar rascunho, marcar como reservado durante a conversa e como vendido no fim.</p>
+          <div class="tags"><span class="tag">Até 8 fotos</span><span class="tag">Cabe na mochila</span><span class="tag">Cabe em carro de app</span><span class="tag">Precisa de carreto</span></div>
+        </div>
+        <div class="mock-anuncio" aria-label="Exemplo de anúncio">
+          <div class="mock-top"><span class="mock-foto" aria-hidden="true"></span><div><h4>Sofá 3 lugares</h4><small>Casa · Móveis · Centro, Viçosa</small></div><span class="mock-status">Disponível</span></div>
+          <div class="mock-campos">
+            <div><small>Preço</small><b>R$ 780,00</b></div>
+            <div><small>Condição</small><b>Usado</b></div>
+            <div><small>Como levar?</small><b>Precisa de carreto</b></div>
+            <div><small>Entrega</small><b>Retirada em mãos</b></div>
+          </div>
+          <div class="etapas"><span class="feito">Rascunho</span><span class="feito">Disponível</span><span>Reservado</span><span>Vendido</span></div>
+          <p class="nota-exemplo">anúncio de exemplo do sistema (seed do banco)</p>
+        </div>
+      </div>
+      <div class="grade-recursos">
+        <article class="cartao rec sobe">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-medalha"/></svg></span>
+          <h3>IA do DesapegaUai</h3>
+          <p>Compara anúncios parecidos e dá uma nota de custo-benefício de 0 a 10. Roda no próprio servidor, sem serviço pago e sem mandar dados para fora.</p>
+          <div class="rodape-rec"><div class="nota-bar">nota <i></i> 8,4</div></div>
+        </article>
+        <article class="cartao rec sobe atraso-1">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-sacola"/></svg></span>
+          <h3>Lista de compras</h3>
+          <p>Quem escreve o que quer vê os anúncios que combinam e recebe aviso quando sai um novo. A lista é particular: quem vende não sabe quem procura.</p>
+          <div class="rodape-rec"><span class="mini-chip">“celular usado até R$ 800”</span></div>
+        </article>
+        <article class="cartao rec sobe atraso-2">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-etiqueta"/></svg></span>
+          <h3>Sugestão de preço</h3>
+          <p>Ao anunciar, a IA sugere uma faixa de preço pelos anúncios parecidos da região. Se o preço mudar, o anúncio mostra o histórico, e quem favoritou é avisado quando ele cai.</p>
+          <div class="rodape-rec"><div class="precos" aria-hidden="true"><i style="height:90%"></i><i style="height:90%"></i><i style="height:76%"></i><i style="height:76%"></i><i style="height:62%"></i></div></div>
+        </article>
+        <article class="cartao rec sobe">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-busca"/></svg></span>
+          <h3>Procura-se</h3>
+          <p>Quem procura publica o item, o bairro e até quanto paga. Quando surge um anúncio compatível na mesma cidade, os dois são avisados.</p>
+        </article>
+        <article class="cartao rec sobe atraso-1">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-microfone"/></svg></span>
+          <h3>Chat completo</h3>
+          <p>Fotos de até 8 MB, vídeos de até 25 MB e áudios de até 2 minutos. Editar em até 15 minutos, apagar para todos em até 2 dias, fixar conversas e programar o envio.</p>
+        </article>
+        <article class="cartao rec sobe atraso-2">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-verificado"/></svg></span>
+          <h3>Vínculo acadêmico verificado</h3>
+          <p>Selo para quem entra com o e-mail da UFV ou da Univiçosa (@ufv.br ou @univicosa.com.br), já confirmado pelo Google. Sem envio de documento.</p>
+        </article>
+        <article class="cartao rec sobe">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-sino"/></svg></span>
+          <h3>Avisos no celular</h3>
+          <p>Mesmo com o site fechado: mensagem nova com a foto de quem mandou, avaliação, queda de preço e, para quem ativar, anúncio novo perto.</p>
+        </article>
+        <article class="cartao rec sobe atraso-1">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-compartilhar"/></svg></span>
+          <h3>Instala e compartilha</h3>
+          <p>O site instala no celular como aplicativo. Cada anúncio vai para o WhatsApp, o Facebook, o X ou por link, já preparado para o Google mostrar o preço.</p>
+        </article>
+        <article class="cartao rec sobe atraso-2">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-acessibilidade"/></svg></span>
+          <h3>Acessibilidade</h3>
+          <p>Tamanho do texto, alto contraste, links destacados, pausa das animações e tradução para Libras com o VLibras.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- confiança -->
+  <section class="secao confianca" id="confianca">
+    <div class="wrap">
+      <div class="sec-cab sobe">
+        <h2>Regras claras para negociar com <span class="dq">quem você não conhece</span>.</h2>
+        <p>Seis perguntas que quem usa faz, e como a plataforma responde a cada uma.</p>
+      </div>
+      <div class="perguntas">
+        <div class="cartao pergunta sobe"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-telefone"/></svg></span><h3>Meu telefone aparece no anúncio?</h3><p><b>Não.</b> Telefone e e-mail não aparecem para outros usuários. O contato é só pelo chat, e as fotos e vídeos da conversa só abrem para quem participa dela.</p></div>
+        <div class="cartao pergunta sobe atraso-1"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-local"/></svg></span><h3>O mapa mostra onde eu moro?</h3><p><b>Não.</b> No mapa e nas buscas, o ponto do anúncio é aproximado e fica a até cerca de 200 m do local real.</p></div>
+        <div class="cartao pergunta sobe atraso-2"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-estrela"/></svg></span><h3>Qualquer pessoa pode me avaliar?</h3><p><b>Não.</b> Só avalia quem conversou com o vendedor, depois que o anúncio foi marcado como vendido, e uma única vez por negociação.</p></div>
+        <div class="cartao pergunta sobe"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-escudo"/></svg></span><h3>E se alguém anunciar algo proibido?</h3><p><b>É barrado.</b> Texto, foto e vídeo passam por moderação automática no próprio servidor. Anúncio denunciado por 3 pessoas sai da busca até a equipe revisar.</p></div>
+        <div class="cartao pergunta sobe atraso-1"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-lixeira"/></svg></span><h3>O que eu apago some de verdade?</h3><p><b>Sim.</b> Foto ou vídeo apagado sai do disco do servidor, não só da tela. Excluir a conta remove os anúncios, as conversas e as fotos.</p></div>
+        <div class="cartao pergunta sobe atraso-2"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-trocar"/></svg></span><h3>Como fica o pagamento?</h3><p><b>Direto entre as partes.</b> A plataforma não processa pagamento nem faz entrega: comprador e vendedor combinam entre si.</p></div>
+      </div>
+      <div class="blindagem sobe">
+        <span class="rot">por baixo</span>
+        <span>HTTPS · Let's Encrypt</span><span>cookie protegido · JWT</span><span>Helmet</span><span>CSP · HSTS</span><span>limite de pedidos</span><span>CORS restrito</span><span>conferência de origem</span><span>cópia de segurança diária</span>
+      </div>
+      <div class="dica sobe"><b>dica da vez</b><span>“Combine a entrega em lugar público e de dia.” Uma dica de segurança por dia nas mensagens do site.</span></div>
+    </div>
+  </section>
+
+  <!-- qualidade -->
+  <section class="secao qualidade" id="qualidade">
+    <div class="wrap">
+      <div class="sec-cab centro sobe">
+        <span class="sobrancelha">Qualidade</span>
+        <h2>Testado antes de <span class="dq">ir ao ar</span>.</h2>
+        <p>Testes rodados em 29 de novembro de 2026. Auditoria de segurança e medições de 21 de novembro, atualizadas em 24.</p>
+      </div>
+      <div class="testes">
+        <div class="cartao teste sobe"><span class="rot">API</span><div class="val"><span data-conta="373">373</span><small> / 373</small></div><p>testes automáticos aprovados, em 37 arquivos</p></div>
+        <div class="cartao teste dq-borda sobe atraso-1"><span class="etiqueta">rodado em 29/11</span><span class="rot">Navegador</span><div class="val"><span data-conta="97">97</span><small> / 97</small></div><p>testes com Playwright aprovados no Chrome, em 18 arquivos</p></div>
+        <div class="cartao teste sobe atraso-2"><span class="rot">Segurança</span><div class="val"><span data-conta="115">115</span><small> / 115</small></div><p>cenários da auditoria de segurança aprovados</p></div>
+        <div class="cartao teste sobe atraso-3"><span class="rot">SQL injection</span><div class="val"><span data-conta="1441">1.441</span></div><p>tentativas em 42 parâmetros de busca e 18 rotas de gravação da API. Nenhuma funcionou.</p></div>
+      </div>
+      <div class="medidas">
+        <div class="cartao medida sobe"><b>143 <small>ms</small></b><span>para a mensagem aparecer na tela da outra pessoa</span></div>
+        <div class="cartao medida sobe atraso-1"><b><small>até</small> 23 <small>ms</small></b><span>de resposta nas 24 rotas da API medidas</span></div>
+        <div class="cartao medida sobe atraso-2"><b><small>até</small> 1,2 <small>s</small></b><span>para as 29 telas medidas ficarem prontas</span></div>
+        <div class="cartao medida sobe atraso-3"><b>13</b><span>combinações de navegador e tela nos testes de acessibilidade</span></div>
+      </div>
+      <p class="nota-nav sobe">Na rodada em outros navegadores (24/11, com os 50 testes de navegador da época), passaram 50 de 50 no Edge, em tablet e em celular Android. No Firefox, 48 de 50, e no WebKit (motor do Safari) e no iPhone, 47 de 50: nenhum falhou, os que ficaram de fora são os de colar e arrastar arquivo e de gravar e tocar áudio, que esses navegadores não conseguem simular nos testes.</p>
+
+      <div class="stack-tit sobe"><h3>Nossa stack, <span class="dq">do servidor à tela</span>.</h3></div>
+      <div class="stack">
+        <div class="cartao camada sobe"><span class="rot">linguagem</span><ul><li>JavaScript</li></ul></div>
+        <div class="cartao camada sobe atraso-1"><span class="rot">front-end</span><ul><li>React 19</li><li>Vite</li><li>React Router</li><li>Leaflet</li></ul></div>
+        <div class="cartao camada sobe atraso-2"><span class="rot">back-end</span><ul><li>Node.js</li><li>Express 5</li><li>JWT</li><li>Sharp · ffmpeg</li><li>NSFW.js</li><li>Swagger</li></ul></div>
+        <div class="cartao camada sobe"><span class="rot">dados · tempo real</span><ul><li>MySQL 8</li><li>Socket.IO</li><li>Web Push</li></ul></div>
+        <div class="cartao camada sobe atraso-1"><span class="rot">infra</span><ul><li>Azure</li><li>Ubuntu 24.04</li><li>Caddy</li><li>Let's Encrypt</li></ul></div>
+        <div class="cartao camada sobe atraso-2"><span class="rot">práticas</span><ul><li>Scrum</li><li>Trello</li><li>GitHub</li><li>Pull Requests</li></ul></div>
+      </div>
+
+      <div class="cartao commits sobe">
+        <div class="commits-cab"><h3>No repositório, <span>153 commits</span> de 4 a 29 de novembro.</h3><small>commits por dia no main</small></div>
+        <div class="grafico">
+          <div class="barras" id="barras"></div>
+          <div class="dias-rot" id="diasRot"></div>
+          <div class="sprints"><div class="sp1"><div></div><p>Sprint 5 · implementação, testes e entrega (04 a 21/11)</p></div><div class="sp2"><div></div><p>publicação e novos recursos (22 a 29/11)</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- equipe -->
+  <section class="secao" id="equipe">
+    <div class="wrap">
+      <div class="sec-cab sobe">
+        <h2>Feito pelo grupo <span class="dq">ByteForce</span>.</h2>
+        <p>Engenharia de Software I e Projeto Integrador, do curso de Análise e Desenvolvimento de Sistemas da UNIVIÇOSA, no 2º semestre de 2026, com o tema Cidades Inteligentes.</p>
+      </div>
+      <div class="equipe-grid">
+        <div class="bytecard sobe">
+          <span class="selo">UNIVIÇOSA · ADS · 2º semestre de 2026</span>
+          <h3>Um canal de classificados da região, independente das redes sociais.</h3>
+          <p>Orientação de Carlos Henrique Brumatti e Mirella Lopes. Trabalho organizado em Sprints com Scrum, tarefas no Trello e o código no GitHub, com uma branch por tarefa e entrada na main por pull request.</p>
+          <div class="fatos">
+            <div><b>153</b><span>commits de 4 a 29/11</span></div>
+            <div><b>7</b><span>pessoas no grupo</span></div>
+          </div>
+          <a class="btn btn-branco" href="https://github.com/DesapegaUai/DesapegaUai" target="_blank" rel="noopener">Ver o código no GitHub <span class="seta" aria-hidden="true">→</span></a>
+        </div>
+        <div class="pessoas">
+          <div class="cartao pessoa sobe"><span class="avatar">RE</span><div><b>Rhayane de Freitas Eloi</b><span>Front-end, back-end, banco de dados, integração e publicação na internet</span></div><span class="func">Product Owner</span></div>
+          <div class="cartao pessoa sobe"><span class="avatar">RF</span><div><b>Rayanne Fernandes Fideles</b><span>Front-end, diagrama de atividades e protótipo de baixa fidelidade</span></div><span class="func">Scrum Master</span></div>
+          <div class="cartao pessoa sobe"><span class="avatar">AF</span><div><b>Alice Risso Campos Faria</b><span>Tela de login, relatórios e vídeo de apresentação</span></div><span class="func">Desenvolvedora</span></div>
+          <div class="cartao pessoa sobe"><span class="avatar">AR</span><div><b>Anthony Araújo Rocha</b><span>Back-end da busca, das conversas e do chat; pitch do projeto</span></div><span class="func">Desenvolvedor</span></div>
+          <div class="cartao pessoa sobe"><span class="avatar">HB</span><div><b>Henrique Lucrécio Brandão</b><span>Tela inicial, quadro no Trello e gráficos de Burndown</span></div><span class="func">Desenvolvedor</span></div>
+          <div class="cartao pessoa sobe"><span class="avatar">JE</span><div><b>João Pedro Fonseca Elias</b><span>Diagrama de estados, Termos de Uso e Política de Privacidade</span></div><span class="func">Desenvolvedor</span></div>
+          <div class="cartao pessoa sobe"><span class="avatar">MA</span><div><b>Marina Vieira de Abreu</b><span>Back-end de anúncios e favoritos, requisitos e banner</span></div><span class="func">Desenvolvedora</span></div>
+        </div>
+      </div>
+      <div class="proximos">
+        <h3 class="sobe">Próximos passos</h3>
+        <div class="passos">
+          <div class="cartao passo sobe"><span class="n">01</span><b>Bazar de Mudança</b><span>Um anúncio-vitrine com vários itens da mesma casa, data limite e baixa item por item.</span></div>
+          <div class="cartao passo sobe atraso-1"><span class="n">02</span><b>Tela de administração</b><span>Para a equipe analisar as denúncias, que hoje são revisadas pela linha de comando.</span></div>
+          <div class="cartao passo sobe atraso-2"><span class="n">03</span><b>Pausa de anúncio</b><span>Já prevista no diagrama de estados.</span></div>
+          <div class="cartao passo sobe atraso-3"><span class="n">04</span><b>Cópia de segurança fora do servidor</b><span>A cópia diária já existe, mas fica no próprio servidor.</span></div>
+          <div class="cartao passo sobe"><span class="n">05</span><b>Hospedagem depois da conta gratuita</b><span>O período gratuito da Azure termina 12 meses depois do cadastro.</span></div>
+          <div class="cartao passo sobe atraso-1"><span class="n">06</span><b>Avatar do VLibras com a logo</b><span>Com o pedido ao Governo Federal já preparado.</span></div>
+          <div class="cartao passo sobe atraso-2"><span class="n">07</span><b>Testes com usuários</b><span>Da comunidade e em aparelhos Apple de verdade.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- dúvidas -->
+  <section class="secao duvidas" id="duvidas">
+    <div class="wrap duvidas-grid">
+      <div class="sec-cab sobe">
+        <h2>Dúvidas de quem vai <span class="dq">desapegar</span>.</h2>
+        <p>As perguntas mais comuns sobre o DesapegaUai. O site também tem uma página de <a href="https://desapegauai.com.br/ajuda/como-funciona" target="_blank" rel="noopener">Ajuda</a>, com como funciona, dicas de segurança, termos e privacidade.</p>
+      </div>
+      <div class="faq sobe atraso-1" id="faq">
+        <details open><summary>O que é o DesapegaUai?</summary><p>Um marketplace de usados de Viçosa e região, que cobre as 142 cidades da Zona da Mata mineira. Você vê primeiro os anúncios mais perto, conversa com quem vende pelo chat e combina a entrega direto com a pessoa.</p></details>
+        <details><summary>Preciso de cadastro?</summary><p>Para ver e pesquisar os anúncios, não. Para anunciar, favoritar e conversar, é só entrar com a conta Google.</p></details>
+        <details><summary>O DesapegaUai recebe o pagamento?</summary><p>Não. A plataforma não processa pagamento nem faz entrega: comprador e vendedor combinam tudo entre si, pelo chat.</p></details>
+        <details><summary>Funciona em quais cidades?</summary><p>Nas 142 cidades da Zona da Mata mineira, com os bairros de cada uma. A busca começa em 5 km e vai de 1 a 300 km, sempre do mais perto para o mais longe.</p></details>
+        <details><summary>Meus dados ficam expostos?</summary><p>Não. Telefone e e-mail não aparecem para ninguém, o contato é só pelo chat e, no mapa, o ponto do anúncio fica a até cerca de 200 m do local real.</p></details>
+        <details><summary>Funciona no celular?</summary><p>Sim. O site se ajusta a qualquer tela, instala no celular como aplicativo e manda avisos mesmo com o site fechado.</p></details>
+        <details><summary>E se eu não achar o que procuro?</summary><p>Publique um Procura-se ou monte uma lista de compras: quando aparecer um anúncio que combina, você é avisado.</p></details>
+        <details><summary>Posso apagar minha conta?</summary><p>Sim. Excluir a conta remove os anúncios, as conversas e as fotos, que saem também do disco do servidor.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- chamada final -->
+  <section class="cta">
+    <img class="cta-caixa" src="img/ilustracoes/caixa-desapegauai.webp" alt="" width="1152" height="932" loading="lazy">
+    <div class="wrap">
+      <h2 class="sobe">O desapego da sua cidade <span class="dq-claro">começa hoje</span>.</h2>
+      <p class="sobe">Sem cadastro para ver. Conta Google para anunciar.</p>
+      <a class="btn btn-branco sobe" href="https://desapegauai.com.br" target="_blank" rel="noopener">Acessar desapegauai.com.br <span class="seta" aria-hidden="true">→</span></a>
+      <small class="sobe">O site está no ar. Compre, venda, desapegue.</small>
+    </div>
+  </section>
+  <section class="faixa-fim">
+    <div class="wrap">
+      <div><h3>Feito para Viçosa e região.</h3><p>Projeto acadêmico do grupo ByteForce, com o código aberto no GitHub.</p></div>
+      <div class="acoes">
+        <a class="btn btn-verde" href="https://github.com/DesapegaUai/DesapegaUai" target="_blank" rel="noopener">Código no GitHub <span class="seta" aria-hidden="true">→</span></a>
+        <a class="btn btn-linha" href="https://desapegauai.com.br" target="_blank" rel="noopener">desapegauai.com.br</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape-grid">
+      <div><img src="img/marca/logo-negativo.svg" alt="DesapegaUai" width="150" height="32"><p>Marketplace de usados de Viçosa e região. Compre · Venda · Desapegue.</p></div>
+      <div><h4>Apresentação</h4><ul><li><a href="#simulador">Simulador</a></li><li><a href="#problema">Problema</a></li><li><a href="#solucao">Solução</a></li><li><a href="#recursos">Recursos</a></li></ul></div>
+      <div><h4>Projeto</h4><ul><li><a href="#confianca">Confiança</a></li><li><a href="#qualidade">Qualidade</a></li><li><a href="#equipe">Equipe</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+      <div><h4>Links</h4><ul><li><a href="https://desapegauai.com.br" target="_blank" rel="noopener">desapegauai.com.br</a></li><li><a href="https://github.com/DesapegaUai/DesapegaUai" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://desapegauai.com.br/ajuda/como-funciona" target="_blank" rel="noopener">Ajuda</a></li></ul></div>
+    </div>
+    <div class="rodape-base"><span>© 2026 DesapegaUai · grupo ByteForce · UNIVIÇOSA</span><a href="https://desapegauai.com.br" target="_blank" rel="noopener">Acessar o site →</a></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = (n) => n.toLocaleString('pt-BR');
+
+  /* cabeçalho: sombra ao rolar e menu do celular */
+  const topo = document.getElementById('topoSite');
+  const aoRolar = () => topo.classList.toggle('rolou', scrollY > 8);
+  addEventListener('scroll', aoRolar, { passive: true }); aoRolar();
+  const menuBtn = document.getElementById('menuBtn'), menuCel = document.getElementById('menuCel');
+  menuBtn.addEventListener('click', () => { const ab = menuCel.classList.toggle('aberto'); menuBtn.setAttribute('aria-expanded', ab); });
+  menuCel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menuCel.classList.remove('aberto'); menuBtn.setAttribute('aria-expanded', 'false'); }));
+
+  /* link do menu da seção que está na tela */
+  const links = [...document.querySelectorAll('.nav a')];
+  const marca = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('ativo', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) marca.observe(s); });
+
+  /* números contando quando aparecem */
+  function conta(el) {
+    const alvo = +el.dataset.conta; if (reduz) return;
+    const t0 = performance.now(), dur = 1100;
+    const passo = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(alvo * e)); if (k < 1) requestAnimationFrame(passo); };
+    el.textContent = '0'; requestAnimationFrame(passo);
+  }
+
+  /* entrada ao rolar */
+  const ver = new IntersectionObserver((es) => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('visivel');
+    e.target.querySelectorAll('[data-conta]').forEach(conta);
+    if (e.target.dataset.conta) conta(e.target);
+    ver.unobserve(e.target);
+  }), { threshold: .15 });
+  document.querySelectorAll('.sobe').forEach(el => ver.observe(el));
+
+  /* simulador: cidades e bairros dentro do raio, a partir do centro de Viçosa
+     (distância em linha reta, a mesma conta do site; dados de backend/database/dados/zona-da-mata.json.gz) */
+  const ZONA = {"cidades":[["Viçosa",0.9],["Cajuri",10.2],["Teixeiras",11.1],["Coimbra",14],["Paula Cândido",16.7],["São Miguel do Anta",17.9],["São Geraldo",19.8],["Porto Firme",23.2],["Guaraciaba",24.1],["Pedra do Anta",24.7],["Ervália",25.6],["Senador Firmino",28.3],["Canaã",28.5],["Amparo do Serra",28.8],["Divinésia",29.3],["Visconde do Rio Branco",29.3],["Presidente Bernardes",32],["Guiricema",33.1],["Oratórios",37],["Ponte Nova",38],["Brás Pires",38.6],["Araponga",39],["Dores do Turvo",40.1],["Jequeri",40.1],["Ubá",41.3],["Piranga",43.8],["Guidoval",45.8],["Rosário da Limeira",46.1],["Urucânia",47],["Senhora de Oliveira",47.8],["Tocantins",49.1],["Rodeiro",50.2],["Acaiaca",51.6],["Sericita",51.8],["Cipotânea",52.7],["Barra Longa",54.4],["Santo Antônio do Grama",56.3],["Rio Doce",56.9],["Silveirânia",57],["Miraí",57.3],["Santa Cruz do Escalvado",57.7],["Miradouro",57.8],["Piedade de Ponte Nova",58.5],["Piraúba",60.6],["Lamim",61.3],["Rio Espera",62.4],["Alto Rio Doce",62.5],["Fervedouro",62.8],["Pedra Bonita",62.9],["Astolfo Dutra",63],["Rio Casca",63.3],["Dona Euzébia",63.4],["São Francisco do Glória",64],["Rio Pomba",64.9],["Abre Campo",65.9],["Dom Silvério",66.1],["Muriaé",67.8],["Vieiras",67.9],["Mercês",68.2],["Santana de Cataguases",68.8],["Guarani",68.9],["Sem-Peixe",72.6],["Cataguases",73.9],["Itamarati de Minas",74.3],["São Pedro dos Ferros",74.4],["Orizânia",75.8],["Pedra Dourada",76.4],["Matipó",76.6],["Tabuleiro",77.3],["Santa Margarida",77.4],["Divino",78.3],["Descoberto",79.1],["Laranjal",80.8],["Paiva",81.1],["Eugenópolis",81.8],["Patrocínio do Muriaé",82.6],["Rio Novo",82.9],["Aracitaba",83.3],["Raul Soares",84.8],["Antônio Prado de Minas",85.4],["São João do Manhuaçu",85.7],["Barão do Monte Alto",86.4],["Oliveira Fortes",88],["São João Nepomuceno",88.3],["Luisburgo",88.4],["Carangola",88.5],["Faria Lemos",89.7],["Leopoldina",89.9],["Caputira",91],["Palma",91],["Tombos",91],["Goianá",93],["Argirita",95.3],["Piau",95.3],["Recreio",96.4],["Rochedo de Minas",98.4],["Caiana",99.3],["Coronel Pacheco",100.8],["Espera Feliz",101.5],["Vermelho Novo",101.8],["Alto Jequitibá",102.1],["Caparaó",104.5],["Manhuaçu",104.6],["Santos Dumont",105.1],["Maripá de Minas",105.4],["Manhumirim",105.6],["Chácara",108],["Bicas",109.4],["Reduto",109.5],["Ewbank da Câmara",109.8],["Guarará",109.8],["Alto Caparaó",110.9],["Santo Antônio do Aventureiro",112.3],["Simonésia",114],["Pirapetinga",114.9],["Senador Cortes",116.5],["Martins Soares",118.3],["Volta Grande",118.3],["Estrela Dalva",118.4],["Juiz de Fora",121.6],["Pequeri",122.6],["São Sebastião da Vargem Alegre",122.7],["Santana do Manhuaçu",122.9],["Mar de Espanha",125],["Além Paraíba",126.5],["Durandé",128.3],["Bias Fortes",131],["Matias Barbosa",131.9],["Santana do Deserto",136.3],["Pedro Teixeira",138.7],["Chiador",139.9],["Santa Rita de Ibitipoca",140.3],["Simão Pereira",141.8],["Belmiro Braga",143.2],["São José do Mantimento",144.4],["Chalé",147.1],["Lajinha",147.1],["Lima Duarte",153.3],["Santa Bárbara do Monte Verde",158.8],["Olaria",164.5],["Rio Preto",177.8],["Santa Rita de Jacutinga",199.7]],"bairrosAte":[16,29,46,59,71,84,105,124,144,160,193,211,231,261,299,330,358,388,422,459,496,530,570,602,671,730,778,838,916,995,1044,1111,1157,1229,1280,1340,1407,1487,1568,1649,1732,1819,1893,1955,2017,2084,2158,2210,2279,2348,2394,2461,2513,2570,2648,2700,2770,2864,2945,3015,3100,3227,3379,3474,3564,3675,3753,3826,3915,4021,4079,4157,4262,4348,4440,4530,4617,4697,4771,4848,4915,4973,5050,5112,5174,5226,5277,5330,5389,5450,5521,5568,5616,5672,5717,5770,5809,5854,5892,5947,6000,6051,6122,6187,6244,6298,6344,6386,6427,6487,6530,6564,6604,6648,6685,6734,6770,6794,6850,6894,6939,6993,7029,7069,7113,7158,7199,7224,7247,7271,7290,7311,7336,7354,7373,7388,7404,7422,7440,7462,7479,7504,7523,7540,7569,7589,7607,7628,7651,7661,7677,7694,7709,7734,7757,7768,7782,7797,7809,7818,7824,7830,7838,7842,7852,7857,7859,7867,7872,7875,7879,7887,7892,7894,7898,7900,7906,7913,7915,7916,7916,7917,7919,7920,7921,7922,7922,7924,7925,7925,7927,7928,7928,7929,7930,7933,7934,7937,7939,7947,7952,7954,7955,7958,7958,7959,7960,7960,7960,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962,7962]};
+  const PARADAS = [1, 2, 3, 5, 7, 10, 15, 20, 25, 30, 40, 50, 60, 75, 100, 125, 150, 175, 200, 250, 300];
+  const PRONTOS = [1, 5, 20, 50, 100, 300];
+  const raio = document.getElementById('raio'), presets = document.getElementById('presets'), lista = document.getElementById('cidades');
+  const TOT_C = ZONA.cidades.length, TOT_B = ZONA.bairrosAte[ZONA.bairrosAte.length - 1];
+  const VISTAS = ZONA.cidades.slice(0, 6);
+  lista.innerHTML = VISTAS.map(([n, km]) => `<div class="cidade"><span>${n}</span><span class="barra"><i></i></span><span class="km">${String(km).replace('.', ',')} km</span></div>`).join('');
+  presets.innerHTML = PRONTOS.map(k => `<button type="button" data-km="${k}">${k} km</button>`).join('');
+  presets.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; raio.value = PARADAS.indexOf(+b.dataset.km); atualiza(); });
+  function atualiza() {
+    const km = PARADAS[+raio.value];
+    const cid = ZONA.cidades.filter(c => c[1] <= km), nc = cid.length, nb = ZONA.bairrosAte[km - 1];
+    document.getElementById('kmTxt').textContent = km;
+    raio.style.setProperty('--p', (raio.value / raio.max * 100) + '%');
+    raio.setAttribute('aria-valuetext', km + ' km');
+    presets.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.km === km));
+    document.getElementById('resRot').textContent = `No raio de ${km} km`;
+    document.getElementById('resCid').innerHTML = `${nc} <small>de ${TOT_C} cidades</small>`;
+    document.getElementById('resBai').innerHTML = `${fmt(nb)} <small>de ${fmt(TOT_B)}</small>`;
+    document.getElementById('barCid').style.width = (nc / TOT_C * 100) + '%';
+    document.getElementById('barBai').style.width = (nb / TOT_B * 100) + '%';
+    lista.querySelectorAll('.cidade').forEach((el, i) => {
+      const d = VISTAS[i][1]; el.classList.toggle('dentro', d <= km);
+      el.querySelector('i').style.width = Math.min(100, Math.max(6, d / 30 * 100)) + '%';
+    });
+    const longe = cid[cid.length - 1];
+    let frase;
+    if (km === 5) frase = `<b>5 km é o padrão do site</b>: a busca começa pelos bairros de Viçosa, do mais perto para o mais longe.`;
+    else if (nc === 1) frase = `Só Viçosa, com <b>${fmt(nb)} bairros</b> à sua volta.`;
+    else if (nc === TOT_C) frase = `<b>A Zona da Mata inteira.</b> A cidade mais longe, ${longe[0]}, fica a ${String(longe[1]).replace('.', ',')} km de Viçosa.`;
+    else frase = `Viçosa e mais <b>${nc - 1} cidades</b>. A mais longe dentro do raio é ${longe[0]}, a ${String(longe[1]).replace('.', ',')} km.`;
+    document.getElementById('resFrase').innerHTML = frase;
+  }
+  raio.addEventListener('input', atualiza); atualiza();
+
+  /* commits por dia no main (git log origin/main, 29/11/2026); 04/11/2026 foi uma quarta-feira */
+  const commits = { '04': 2, '07': 9, '08': 5, '09': 1, '16': 3, '17': 1, '18': 5, '19': 3, '20': 7, '21': 2, '22': 44, '23': 14, '24': 13, '25': 4, '26': 4, '27': 6, '28': 26, '29': 4 };
+  const semana = ['qua', 'qui', 'sex', 'sáb', 'dom', 'seg', 'ter'];
+  const barras = document.getElementById('barras'), diasRot = document.getElementById('diasRot');
+  const max = Math.max(...Object.values(commits));
+  for (let d = 4; d <= 29; d++) {
+    const k = String(d).padStart(2, '0'), q = commits[k] || 0;
+    const el = document.createElement('div'); el.className = 'dia';
+    el.title = q ? `${k}/11: ${q} commit${q > 1 ? 's' : ''}` : `${k}/11: sem commits`;
+    el.innerHTML = `<span class="q">${q || ''}</span><span class="b ${q ? '' : 'zero'}" style="height:${q ? Math.max(4, q / max * 100) : 2}%"></span>`;
+    barras.appendChild(el);
+    diasRot.insertAdjacentHTML('beforeend', `<span>${k}<br>${semana[(d - 4) % 7]}</span>`);
+  }
+  if (!reduz) {
+    barras.querySelectorAll('.b').forEach(b => (b.style.transform = 'scaleY(0)'));
+    new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; barras.querySelectorAll('.b').forEach((b, i) => setTimeout(() => (b.style.transform = ''), i * 25)); o.disconnect(); }, { threshold: .3 }).observe(barras);
+  }
+
+  /* dúvidas: abre uma de cada vez */
+  const faq = document.getElementById('faq');
+  faq.addEventListener('toggle', (e) => { if (e.target.open) faq.querySelectorAll('details[open]').forEach(d => d !== e.target && (d.open = false)); }, true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Só a página e as imagens que ela usa vão para o Vercel
+ferramentas
+README.md
+*.bak
+img/telas/computador-mapa.webp
+img/telas/computador-chat.webp
+# credenciais e arquivos locais nunca sobem
+.env*
+.gitignore

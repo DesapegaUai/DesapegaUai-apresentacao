@@ -1,6 +1,6 @@
 # Apresentação DesapegaUai
 
-Página única que apresenta o marketplace DesapegaUai, com as cores, a fonte e as telas do próprio site.
+Página única que apresenta o marketplace DesapegaUai, com as cores, a fonte e as telas do próprio site. Faz parte do projeto acadêmico do grupo ByteForce, do curso de Análise e Desenvolvimento de Sistemas da UNIVIÇOSA.
 
 A página tem, em ordem:
 
